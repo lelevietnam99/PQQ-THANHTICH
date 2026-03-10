@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành Tích Môn Phái PQQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #8B4513; /* Nâu đất truyền thống */
+            --secondary-color: #DAA520; /* Vàng đồng */
+            --bg-color: #f4f1ea;
+            --text-color: #333333;
+            --border-color: #e0d8c8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            background-image: url('https://www.transparenttextures.com/patterns/rice-paper-2.png');
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(139,69,19,1) 0%, rgba(107,53,14,1) 100%);
+            color: var(--secondary-color);
+            width: 100%;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 95%;
+            margin: 3rem auto;
+            flex-grow: 1;
+        }
+
+        /* Khung chứa từng năm */
+        .year-section {
+            margin-bottom: 4rem;
+        }
+
+        .year-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+        }
+
+        /* Block cho từng giải đấu */
+        .tournament-block {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .tournament-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .tournament-name {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .tournament-time {
+            color: #555;
+            font-size: 1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Bảng thành tích */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        th i {
+            margin-right: 6px;
+            color: var(--secondary-color);
+        }
+
+        /* Các class tô màu cho huy chương */
+        .medal-gold {
+            background-color: #fff4ce !important; /* Màu vàng nhạt */
+        }
+        .medal-gold:hover { background-color: #ffe899 !important; }
+
+        .medal-silver {
+            background-color: #d6eaf8 !important; /* Màu xanh dương nhạt theo yêu cầu */
+        }
+        .medal-silver:hover { background-color: #aed6f1 !important; }
+
+        .medal-bronze {
+            background-color: #f5cba7 !important; /* Màu vàng đồng / cam nhạt */
+        }
+        .medal-bronze:hover { background-color: #edbb91 !important; }
+
+        /* Icon huy chương trong text */
+        .medal-icon-gold { color: #f1c40f; text-shadow: 0 0 1px #000; }
+        .medal-icon-silver { color: #bdc3c7; text-shadow: 0 0 1px #000; }
+        .medal-icon-bronze { color: #d35400; text-shadow: 0 0 1px #000; }
+
+        /* Nút xem video */
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: #c0392b; /* Đỏ youtube */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+
+        .video-btn:hover {
+            background-color: #922b21;
+        }
+
+        footer {
+            width: 100%;
+            background-color: var(--primary-color);
+            padding: 1.5rem 0;
+            text-align: center;
+            color: white;
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bảng Vàng Thành Tích</h1>
+        <p>Lưu giữ những khoảnh khắc vinh quang của Môn Phái</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="year-section">
+            <div class="year-title">
+                <i class="fa-solid fa-trophy"></i> Năm 2026
+            </div>
+            
+            <div class="tournament-block">
+                <div class="tournament-header">
+                    <h3 class="tournament-name">Giải Vô Địch Võ Cổ Truyền Thành Phố Hồ Chí Minh Mở Rộng</h3>
+                    <p class="tournament-time"><i class="fa-regular fa-calendar-days"></i> Thời gian: 15/03/2026 - 20/03/2026</p>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 5%; text-align: center;">STT</th>
+                                <th style="width: 25%;"><i class="fa-solid fa-user-ninja"></i> Họ và Tên</th>
+                                <th style="width: 30%;"><i class="fa-solid fa-khanda"></i> Nội dung đạt thành tích</th>
+                                <th style="width: 20%;"><i class="fa-solid fa-medal"></i> Thành Tích</th>
+                                <th style="width: 20%; text-align: center;"><i class="fa-solid fa-video"></i> Video chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="medal-gold">
+                                <td style="text-align: center; font-weight: bold;">1</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>Quyền thuật nam - Lão Hổ Thượng Sơn</td>
+                                <td><strong>Huy chương Vàng</strong> <i class="fa-solid fa-medal medal-icon-gold"></i></td>
+                                <td style="text-align: center;">
+                                    <a href="http://youtube.com" class="video-btn" target="_blank"><i class="fa-solid fa-play"></i> Xem Bài Thi</a>
+                                </td>
+                            </tr>
+                            
+                            <tr class="medal-silver">
+                                <td style="text-align: center; font-weight: bold;">2</td>
+                                <td>Trần Thị B</td>
+                                <td>Đối kháng nữ - Hạng cân 50kg</td>
+                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
+                                <td style="text-align: center;">
+                                    <a href="http://youtube.com" class="video-btn" target="_blank"><i class="fa-solid fa-play"></i> Xem Bài Thi</a>
+                                </td>
+                            </tr>
+
+                            <tr class="medal-bronze">
+                                <td style="text-align: center; font-weight: bold;">3</td>
+                                <td>Lê Văn C</td>
+                                <td>Binh khí dài - Thái Sơn Côn</td>
+                                <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
+                                <td style="text-align: center;">
+                                    <a href="http://youtube.com" class="video-btn" target="_blank"><i class="fa-solid fa-play"></i> Xem Bài Thi</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Môn Phái PQQ - Khối Chuyên Môn & Truyền Thông</p>
+    </footer>
+
+</body>
+</html>
