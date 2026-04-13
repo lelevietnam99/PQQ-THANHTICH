@@ -8,8 +8,8 @@
     
     <style>
         :root {
-            --primary-color: #8B4513; /* Nâu đất truyền thống */
-            --secondary-color: #DAA520; /* Vàng đồng */
+            --primary-color: #8B4513; 
+            --secondary-color: #DAA520; 
             --bg-color: #f4f1ea;
             --text-color: #333333;
             --border-color: #e0d8c8;
@@ -51,13 +51,12 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px; /* Nới rộng một chút vì có thêm cột */
             width: 95%;
             margin: 3rem auto;
             flex-grow: 1;
         }
 
-        /* Khung chứa từng năm */
         .year-section {
             margin-bottom: 4rem;
         }
@@ -74,7 +73,6 @@
             font-weight: bold;
         }
 
-        /* Block cho từng giải đấu */
         .tournament-block {
             background-color: #ffffff;
             border-radius: 12px;
@@ -103,7 +101,6 @@
             gap: 8px;
         }
 
-        /* Bảng thành tích */
         .table-container {
             overflow-x: auto;
         }
@@ -111,7 +108,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 800px;
+            min-width: 1000px;
             text-align: left;
         }
 
@@ -119,6 +116,7 @@
             padding: 1rem;
             border: 1px solid var(--border-color);
             vertical-align: middle;
+            line-height: 1.5;
         }
 
         th {
@@ -133,34 +131,38 @@
             color: var(--secondary-color);
         }
 
-        /* Các class tô màu cho huy chương */
-        .medal-gold {
-            background-color: #fff4ce !important; /* Màu vàng nhạt */
+        /* Profile link CSS */
+        .profile-link {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
         }
+        
+        .profile-link:hover {
+            color: #c0392b;
+            text-decoration: underline;
+        }
+
+        .medal-gold { background-color: #fff4ce !important; }
         .medal-gold:hover { background-color: #ffe899 !important; }
 
-        .medal-silver {
-            background-color: #d6eaf8 !important; /* Màu xanh dương nhạt theo yêu cầu */
-        }
+        .medal-silver { background-color: #d6eaf8 !important; }
         .medal-silver:hover { background-color: #aed6f1 !important; }
 
-        .medal-bronze {
-            background-color: #f5cba7 !important; /* Màu vàng đồng / cam nhạt */
-        }
+        .medal-bronze { background-color: #f5cba7 !important; }
         .medal-bronze:hover { background-color: #edbb91 !important; }
 
-        /* Icon huy chương trong text */
         .medal-icon-gold { color: #f1c40f; text-shadow: 0 0 1px #000; }
         .medal-icon-silver { color: #bdc3c7; text-shadow: 0 0 1px #000; }
         .medal-icon-bronze { color: #d35400; text-shadow: 0 0 1px #000; }
 
-        /* Nút xem video */
         .video-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 6px 12px;
-            background-color: #c0392b; /* Đỏ youtube */
+            background-color: #c0392b;
             color: white;
             text-decoration: none;
             border-radius: 5px;
@@ -169,9 +171,7 @@
             white-space: nowrap;
         }
 
-        .video-btn:hover {
-            background-color: #922b21;
-        }
+        .video-btn:hover { background-color: #922b21; }
 
         footer {
             width: 100%;
@@ -200,8 +200,8 @@
             
             <div class="tournament-block">
                 <div class="tournament-header">
-                    <h3 class="tournament-name">Giải Vô Địch Võ Cổ Truyền Thành Phố Hồ Chí Minh Mở Rộng</h3>
-                    <p class="tournament-time"><i class="fa-regular fa-calendar-days"></i> Thời gian: 15/03/2026 - 20/03/2026</p>
+                    <h3 class="tournament-name">Hội Thi Thể Dục Thể Thao Học Sinh Hồ Chí Minh 2026 - Võ Cổ Truyền</h3>
+                    <p class="tournament-time"><i class="fa-regular fa-calendar-days"></i> Thời gian: 09/04/2026 - 11/04/2026</p>
                 </div>
                 
                 <div class="table-container">
@@ -210,47 +210,157 @@
                             <tr>
                                 <th style="width: 5%; text-align: center;">STT</th>
                                 <th style="width: 25%;"><i class="fa-solid fa-user-ninja"></i> Họ và Tên</th>
-                                <th style="width: 30%;"><i class="fa-solid fa-khanda"></i> Nội dung đạt thành tích</th>
-                                <th style="width: 20%;"><i class="fa-solid fa-medal"></i> Thành Tích</th>
-                                <th style="width: 20%; text-align: center;"><i class="fa-solid fa-video"></i> Video chi tiết</th>
+                                <th style="width: 15%;"><i class="fa-solid fa-users"></i> CLB / Đơn vị</th>
+                                <th style="width: 25%;"><i class="fa-solid fa-khanda"></i> Nội dung đạt thành tích</th>
+                                <th style="width: 15%;"><i class="fa-solid fa-medal"></i> Thành Tích</th>
+                                <th style="width: 15%; text-align: center;"><i class="fa-solid fa-video"></i> Video</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr class="medal-gold">
                                 <td style="text-align: center; font-weight: bold;">1</td>
-                                <td>Nguyễn Văn A</td>
-                                <td>Quyền thuật nam - Lão Hổ Thượng Sơn</td>
+                                <td><a href="#" class="profile-link">Lý Như Ngọc</a></td>
+                                <td>Võ Đường Hồng Quang</td>
+                                <td>CBC 45 đơn nữ</td>
                                 <td><strong>Huy chương Vàng</strong> <i class="fa-solid fa-medal medal-icon-gold"></i></td>
-                                <td style="text-align: center;">
-                                    <a href="http://youtube.com" class="video-btn" target="_blank"><i class="fa-solid fa-play"></i> Xem Bài Thi</a>
-                                </td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
                             </tr>
-                            
-                            <tr class="medal-silver">
+                            <tr class="medal-gold">
                                 <td style="text-align: center; font-weight: bold;">2</td>
-                                <td>Trần Thị B</td>
-                                <td>Đối kháng nữ - Hạng cân 50kg</td>
-                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
-                                <td style="text-align: center;">
-                                    <a href="http://youtube.com" class="video-btn" target="_blank"><i class="fa-solid fa-play"></i> Xem Bài Thi</a>
+                                <td><a href="#" class="profile-link">Nguyễn Hùng</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>CBC 45 đơn nam</td>
+                                <td><strong>Huy chương Vàng</strong> <i class="fa-solid fa-medal medal-icon-gold"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-gold">
+                                <td style="text-align: center; font-weight: bold;">3</td>
+                                <td><a href="#" class="profile-link">Nguyễn Hùng</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Lão Mai Quyền đơn nam</td>
+                                <td><strong>Huy chương Vàng</strong> <i class="fa-solid fa-medal medal-icon-gold"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+
+                            <tr class="medal-silver">
+                                <td style="text-align: center; font-weight: bold;">4</td>
+                                <td>
+                                    <a href="#" class="profile-link">Trí Tấn</a>, 
+                                    <a href="#" class="profile-link">Trí Đạt</a>, 
+                                    <a href="#" class="profile-link">Bùi Văn Long</a>, 
+                                    <a href="#" class="profile-link">Nguyễn Hùng</a>
                                 </td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Đồng đội nam CBC 45</td>
+                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-silver">
+                                <td style="text-align: center; font-weight: bold;">5</td>
+                                <td><a href="#" class="profile-link">Huỳnh Trung Hiếu</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Đơn nam Ngọc Trản Quyền</td>
+                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-silver">
+                                <td style="text-align: center; font-weight: bold;">6</td>
+                                <td>
+                                    <a href="#" class="profile-link">Lê Nguyễn Thiên Kim</a>, 
+                                    <a href="#" class="profile-link">Hồ Quỳnh Anh</a>, 
+                                    <a href="#" class="profile-link">Võ Ngọc Tường Lam</a>, 
+                                    <a href="#" class="profile-link">Nguyễn Huỳnh Trí Danh</a>, 
+                                    <a href="#" class="profile-link">Nguyễn Trọng Khang</a>, 
+                                    <a href="#" class="profile-link">Nguyễn Lê Anh Quân</a>, 
+                                    <a href="#" class="profile-link">Đỗ Hoàng Hải</a>, 
+                                    <a href="#" class="profile-link">Huỳnh Trung Hiếu</a>
+                                </td>
+                                <td>CLB Nguyễn Trãi</td>
+                                <td>Tập thể Nam Nữ CBC 36</td>
+                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-silver">
+                                <td style="text-align: center; font-weight: bold;">7</td>
+                                <td><a href="#" class="profile-link">Bùi Văn Long</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Đơn nam Lão Mai Quyền</td>
+                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-silver">
+                                <td style="text-align: center; font-weight: bold;">8</td>
+                                <td><a href="#" class="profile-link">Trần Thanh Ngọc Trâm</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Đơn nữ Lão Mai Quyền</td>
+                                <td><strong>Huy chương Bạc</strong> <i class="fa-solid fa-medal medal-icon-silver"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
                             </tr>
 
                             <tr class="medal-bronze">
-                                <td style="text-align: center; font-weight: bold;">3</td>
-                                <td>Lê Văn C</td>
-                                <td>Binh khí dài - Thái Sơn Côn</td>
+                                <td style="text-align: center; font-weight: bold;">9</td>
+                                <td><a href="#" class="profile-link">Vũ Bảo Châu</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Ngọc Trản Quyền đơn nữ</td>
                                 <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
-                                <td style="text-align: center;">
-                                    <a href="http://youtube.com" class="video-btn" target="_blank"><i class="fa-solid fa-play"></i> Xem Bài Thi</a>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-bronze">
+                                <td style="text-align: center; font-weight: bold;">10</td>
+                                <td>
+                                    <a href="#" class="profile-link">Nguyễn Tú Quỳnh</a>, 
+                                    <a href="#" class="profile-link">Ngô Thị Thúy Vân</a>, 
+                                    <a href="#" class="profile-link">Nguyễn Trọng Khang</a>, 
+                                    <a href="#" class="profile-link">Đỗ Hoàng Hải</a>
                                 </td>
+                                <td>CLB Nguyễn Trãi</td>
+                                <td>Đồng đội nam, nữ CBC 36</td>
+                                <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-bronze">
+                                <td style="text-align: center; font-weight: bold;">11</td>
+                                <td><a href="#" class="profile-link">Nguyễn Thị Yến Nhi</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Căn Bản Công 45</td>
+                                <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-bronze">
+                                <td style="text-align: center; font-weight: bold;">12</td>
+                                <td><a href="#" class="profile-link">Huỳnh Phúc Khang</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Căn Bản Công 27</td>
+                                <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-bronze">
+                                <td style="text-align: center; font-weight: bold;">13</td>
+                                <td><a href="#" class="profile-link">Huỳnh Phúc Khang</a></td>
+                                <td>CLB Nguyễn Bỉnh Khiêm</td>
+                                <td>Thần Đồng Quyền</td>
+                                <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
+                            </tr>
+                            <tr class="medal-bronze">
+                                <td style="text-align: center; font-weight: bold;">14</td>
+                                <td>
+                                    <a href="#" class="profile-link">Trí Đăng</a>, 
+                                    <a href="#" class="profile-link">Trí Phúc</a>, 
+                                    <a href="#" class="profile-link">Trí Khiêm</a>, 
+                                    <a href="#" class="profile-link">Trí Cần</a>
+                                </td>
+                                <td>CLB Trần Đại Nghĩa</td>
+                                <td>Đồng đội nam CBC 36</td>
+                                <td><strong>Huy chương Đồng</strong> <i class="fa-solid fa-medal medal-icon-bronze"></i></td>
+                                <td style="text-align: center;"><a href="#" class="video-btn"><i class="fa-solid fa-play"></i> Xem Bài Thi</a></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            </div>
+        </div>
 
     </div>
 
